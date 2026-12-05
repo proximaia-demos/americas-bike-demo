@@ -278,12 +278,12 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--na
 <!-- CATÁLOGO -->
 
 <!-- GIRO (scroll pinado) -->
-<section class="pin" id="giro" style="--pin-accent:#E8323E;--pin-bg1:#07122B;--pin-bg2:#0C1F4A">
+<section class="pin" id="giro" data-frames="img/titan-r1.webp|img/titan-r2.webp|img/titan-r3.webp|img/titan-r4.webp" style="--pin-accent:#E8323E;--pin-bg1:#07122B;--pin-bg2:#0C1F4A">
   <div class="pin-stage">
     <div class="pin-grid" aria-hidden="true"></div>
     <div class="pin-glow" aria-hidden="true"></div>
     <span class="pin-tag">Sinta a Titan</span>
-    <div class="pin-prod"><img src="img/titan-1.webp" alt="VOE Titan, scooter elétrica da Américas Bike" loading="lazy"></div>
+    <div class="pin-prod"><img src="img/titan-r1.webp" alt="VOE Titan, scooter elétrica da Américas Bike" loading="lazy"></div>
     <div class="pin-step s1"><h3>Postura de <em>moto</em></h3><p>Alma elétrica e presença de moto: a Titan é a cara da Américas Bike.</p></div>
     <div class="pin-step s2"><h3>Zero <em>gasolina</em></h3><p>Silêncio, economia e nada de posto no dia a dia.</p></div>
     <div class="pin-step s3"><h3>Pronta pra <em>rotina</em></h3><p>Disponibilidade e detalhes, direto no WhatsApp da loja.</p></div>
@@ -513,7 +513,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--na
     var p=clamp(-r.top/total,0,1);
     // product crosses the stage: left -> center -> right, with tilt + subtle scale
     var x=(p*2-1)*38;            // -38vw .. +38vw
-    var rot=(p*2-1)*14;          // -14deg .. +14deg
+    var rot=(frames.length?5:14)*(p*2-1); // tilt; softer when frame-scrubbing
     var sc=1+Math.sin(p*Math.PI)*0.12;
     prod.style.transform='translateX('+x+'vw) rotate('+rot+'deg) scale('+sc+')';
     if(bar) bar.style.width=(p*100)+'%';
