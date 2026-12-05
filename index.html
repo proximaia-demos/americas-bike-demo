@@ -181,6 +181,40 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--na
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+/* Próxima IA — pinned scroll product section (drop-in module)
+   Vars per brand: --pin-accent, --pin-bg1, --pin-bg2 */
+.pin{position:relative;height:340vh;background:linear-gradient(180deg,var(--pin-bg1,#05070f),var(--pin-bg2,#0b1226) 50%,var(--pin-bg1,#05070f))}
+.pin-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pin-grid{position:absolute;inset:0;background-image:linear-gradient(var(--pin-line,rgba(255,255,255,.05)) 1px,transparent 1px),linear-gradient(90deg,var(--pin-line,rgba(255,255,255,.05)) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 62% at 50% 45%,#000,transparent 78%)}
+.pin-glow{position:absolute;left:50%;top:52%;width:min(72vw,760px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,var(--pin-accent,#3D8BFF) 0%,transparent 62%);opacity:.16;filter:blur(10px)}
+.pin-prod{position:relative;z-index:3;width:min(46vw,520px);will-change:transform,filter;filter:drop-shadow(0 40px 70px rgba(0,0,0,.6))}
+.pin-prod img{width:100%;height:auto;display:block;border-radius:20px}
+.pin-step{position:absolute;z-index:4;max-width:min(40vw,380px);opacity:0;transform:translateY(26px);transition:opacity .45s,transform .45s}
+.pin-step.on{opacity:1;transform:none}
+.pin-step h3{font:800 clamp(22px,3.4vw,40px)/1.05 var(--font-d,inherit);text-transform:uppercase;color:#fff;margin-bottom:10px}
+.pin-step h3 em{font-style:normal;color:var(--pin-accent,#3D8BFF)}
+.pin-step p{color:rgba(255,255,255,.72);font-size:clamp(14px,1.6vw,17px);line-height:1.55}
+.pin-step.s1{left:6vw;top:18vh}
+.pin-step.s2{right:6vw;top:20vh;text-align:right}
+.pin-step.s3{left:6vw;bottom:14vh}
+.pin-bar{position:absolute;z-index:4;left:50%;bottom:34px;translate:-50% 0;width:min(240px,50vw);height:3px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.pin-bar i{display:block;height:100%;width:0;background:var(--pin-accent,#3D8BFF);border-radius:99px}
+.pin-tag{position:absolute;z-index:4;top:12vh;left:50%;translate:-50% 0;font:700 11px/1 var(--font-d,inherit);letter-spacing:.26em;text-transform:uppercase;color:var(--pin-accent,#3D8BFF);opacity:.85}
+@media (max-width:760px){
+  .pin{height:300vh}
+  .pin-prod{width:min(74vw,420px)}
+  .pin-step{max-width:78vw}
+  .pin-step.s1{left:7vw;top:12vh}
+  .pin-step.s2{right:7vw;top:auto;bottom:16vh;text-align:right}
+  .pin-step.s3{left:7vw;bottom:7vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .pin{height:auto;padding:80px 0}
+  .pin-stage{position:static;height:auto;flex-direction:column;gap:30px;padding:20px}
+  .pin-step{position:static;opacity:1;transform:none;margin:14px auto;text-align:center}
+  .pin-bar{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -242,6 +276,21 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--na
 </div>
 
 <!-- CATÁLOGO -->
+
+<!-- GIRO (scroll pinado) -->
+<section class="pin" id="giro" style="--pin-accent:#E8323E;--pin-bg1:#07122B;--pin-bg2:#0C1F4A">
+  <div class="pin-stage">
+    <div class="pin-grid" aria-hidden="true"></div>
+    <div class="pin-glow" aria-hidden="true"></div>
+    <span class="pin-tag">Sinta a Titan</span>
+    <div class="pin-prod"><img src="img/titan-1.webp" alt="VOE Titan, scooter elétrica da Américas Bike" loading="lazy"></div>
+    <div class="pin-step s1"><h3>Postura de <em>moto</em></h3><p>Alma elétrica e presença de moto: a Titan é a cara da Américas Bike.</p></div>
+    <div class="pin-step s2"><h3>Zero <em>gasolina</em></h3><p>Silêncio, economia e nada de posto no dia a dia.</p></div>
+    <div class="pin-step s3"><h3>Pronta pra <em>rotina</em></h3><p>Disponibilidade e detalhes, direto no WhatsApp da loja.</p></div>
+    <div class="pin-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
 <section id="modelos">
   <div class="wrap">
     <div class="sec-h reveal">
@@ -442,6 +491,47 @@ footer{border-top:1px solid var(--line);padding:44px 0 120px;background:var(--na
   document.getElementById('ckOk').onclick=function(){pick('aceito')};
   document.getElementById('ckNo').onclick=function(){pick('recusado')};
 })();
+</script>
+<script>
+// Próxima IA — pinned scroll product motion. Needs: .pin > .pin-stage > .pin-prod (+ .pin-step, .pin-bar i)
+// Optional frame rotation: window.PIN_FRAMES = [url,...] on the section via data attr handled below.
+(function(){
+  var sec=document.querySelector('.pin'); if(!sec) return;
+  var prod=sec.querySelector('.pin-prod');
+  var img=prod.querySelector('img');
+  var steps=[].slice.call(sec.querySelectorAll('.pin-step'));
+  var bar=sec.querySelector('.pin-bar i');
+  var frames=(sec.getAttribute('data-frames')||'').split('|').filter(Boolean);
+  var base=img.getAttribute('src');
+  if(frames.length){ frames.forEach(function(u){ var i=new Image(); i.src=u; }); }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function onScroll(){
+    var r=sec.getBoundingClientRect();
+    var total=r.height-window.innerHeight;
+    var p=clamp(-r.top/total,0,1);
+    // product crosses the stage: left -> center -> right, with tilt + subtle scale
+    var x=(p*2-1)*38;            // -38vw .. +38vw
+    var rot=(p*2-1)*14;          // -14deg .. +14deg
+    var sc=1+Math.sin(p*Math.PI)*0.12;
+    prod.style.transform='translateX('+x+'vw) rotate('+rot+'deg) scale('+sc+')';
+    if(bar) bar.style.width=(p*100)+'%';
+    // angle frame scrub
+    if(frames.length){
+      var idx=Math.min(frames.length-1,Math.floor(p*frames.length));
+      var u=frames[idx];
+      if(img.getAttribute('src')!==u) img.setAttribute('src',u);
+    }
+    // steps: thirds
+    var active=p<0.33?0:(p<0.72?1:2);
+    steps.forEach(function(s,i){ s.classList.toggle('on',i===active); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+})();
+
 </script>
 </body>
 </html>
