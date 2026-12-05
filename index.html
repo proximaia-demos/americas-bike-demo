@@ -179,8 +179,20 @@ h1,h2,h3,.btn,.rib,.stp i,.stp b,.loja .n,.kick,.cue{font-family:'Saira Condense
 @media(min-width:900px){.real{grid-template-columns:1fr 1fr;text-align:left;justify-items:start}.real figure{justify-self:center}.real p{margin-left:0}}
 .hud{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#e4283d14 1px,#0000 1px) 0 0/100% 46px,linear-gradient(90deg,#e4283d14 1px,#0000 1px) 0 0/46px 100%;mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,#0000 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,#0000 75%)}
 body{font-size:18px}
-img[src$="logo.png"]{background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 0 0 3px #e4283d55,0 0 60px #2a6bff66}
-header .lg img{border-radius:12px!important;padding:3px 8px!important;box-shadow:none!important}
+.neo{position:relative;padding:90px 20px;text-align:center;overflow:hidden;min-height:520px}
+.neo h2,.neo p,.neo .chips{position:relative;z-index:2}.neo h2{font-size:34px;margin-top:150px}
+.neo .ring{position:absolute;left:50%;top:150px;border:2px solid #4f7dff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 30px #2a6bff88;animation:rg 6s linear infinite}
+.neo .r1{width:120px;height:120px}.neo .r2{width:200px;height:200px;border-color:#e4283d;border-style:dashed;animation-duration:9s;animation-direction:reverse}.neo .r3{width:290px;height:290px;border-style:dotted;animation-duration:14s}
+@keyframes rg{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.neo .bolt{position:absolute;left:50%;top:150px;transform:translate(-50%,-50%);font-size:44px;animation:pl 1.6s ease-in-out infinite;z-index:1}
+@keyframes pl{50%{transform:translate(-50%,-50%) scale(1.3);filter:drop-shadow(0 0 16px #5b8bff)}}
+.neo .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.neo .chips span{border:1px solid #4f7dff;padding:7px 14px;border-radius:2px;animation:ch 3s ease-in-out infinite}
+.neo .chips span:nth-child(2n){animation-delay:.8s}.neo .chips span:nth-child(3n){animation-delay:1.6s}
+@keyframes ch{50%{box-shadow:0 0 18px #e4283d;border-color:#e4283d}}
+.hero{background:radial-gradient(ellipse at 50% 30%,#2b4fa8 0,#06122b 65%)}
+img[src$="logo.png"]{background:none;padding:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 22px #5b8bff99)}
+header .lg img{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)!important}
 .pil b{font-weight:800}
 .real .f2{aspect-ratio:1296/1648}
 @media(min-width:900px){.real{grid-template-columns:1fr 1fr 1fr}}
@@ -352,6 +364,9 @@ h1,h2,h3{font-weight:800;letter-spacing:.015em}
  </div>
 </section>
 
+<section class="neo"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="bolt">&#9889;</div>
+<h2>Energia <em>em movimento</em></h2><p>Scooters elétricas para o dia a dia do Rio. Chame a loja e agende o seu test ride.</p>
+<div class="chips"><span>VOE Titan</span><span>Cytron</span><span>Cytron by Veloster</span><span>Azul</span><span>Verde</span></div></section>
 <section class="how">
  <h2 class="rv">Como <em>funciona</em></h2>
  <div class="steps">
